@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Undercover is a free, ad-free pixel monster game. Play 20 missions with touch controls, right in your browser.">
+  <title>Undercover — A little town with a monster problem.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d0e787'/%3E%3Cpath d='M8 8h4v4h8V8h4v4h4v12h-4v4h-4v-4h-8v4H8v-4H4V12h4z' fill='%23252721'/%3E%3Cpath d='M8 16h4v4H8zm12 0h4v4h-4z' fill='%23d0e787'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-alien" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2h3v4h8V2h3v4h3v12h-3v4h-3v-4H8v4H5v-4H2V6h3z"/><path fill="var(--eye-color, #f7f5ed)" stroke="none" d="M6 9h4v4H6zm8 0h4v4h-4z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5zm4 3c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5zm5 4 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c6-5 8 5 15 0v11c-7 5-9-5-15 0"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-2 12 5c6-7 15 0 9 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 12h18"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m14 2-10 12h7l-1 8L21 9h-8z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  </defs></svg>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Undercover home"><span class="brand-mark"><svg class="icon"><use href="#i-alien"/></svg></span>UNDERCOVER<span class="brand-period">®</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="active" href="#the-game">The game</a><a href="#missions">Missions <span>20</span></a><a href="#how-to-play">How to play</a></nav>
+    <div class="header-right"><span class="ad-free"><span></span>100% AD-FREE</span><button class="icon-button sound-toggle" aria-label="Turn sound on" aria-pressed="false"><svg class="icon"><use href="#i-mute"/></svg></button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap" id="the-game">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tiny-cross">+</span> A POCKET-SIZED MONSTER HUNT</div>
+        <h1>NOT EVERYONE<br>IS <span class="human-word">HUMAN.<svg viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12Q170-1 337 8M20 17Q190 6 318 13"/></svg></span></h1>
+        <p class="hero-description">A sleepy town has a monster problem. You’re the pilot sent to clear it, one mission at a time.</p>
+        <button class="button button-yellow open-game"><svg class="icon"><use href="#i-play"/></svg><span>Open game</span><svg class="icon button-arrow"><use href="#i-arrow"/></svg></button>
+        <div class="hero-note"><svg class="icon"><use href="#i-phone"/></svg> Made for your phone. Ready for your thumbs.</div>
+        <div class="hero-stats"><div><strong>20</strong><span>MISSIONS</span></div><i></i><div><strong>0</strong><span>ADS. EVER.</span></div><i></i><div><strong>∞</strong><span>SECOND CHANCES</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-tag"><span class="live-dot"></span> SOMEWHERE IN A VERY NORMAL TOWN</div>
+        <img class="town-art" src="assets/town-cover.webp" alt="A blue-capped pilot discovers green monsters among the people of a sunlit pixel-art town." fetchpriority="high" width="1536" height="1024">
+        <div class="monster-label"><svg class="icon"><use href="#i-target"/></svg> Definitely not human.<span class="label-line"></span></div>
+        <div class="art-bottom"><span><span class="tiny-square"></span> TRUST YOUR INSTINCTS.</span><span>KEEP YOUR HEALTH. <svg class="icon"><use href="#i-heart"/></svg><svg class="icon"><use href="#i-heart"/></svg><svg class="icon"><use href="#i-heart"/></svg></span></div>
+        <div class="floating-sticker"><svg class="icon"><use href="#i-alien"/></svg><span>LOOKS CAN<br>BE DECEIVING.</span></div>
+      </div>
+    </section>
+
+    <section class="feature-strip section-wrap" aria-label="Game features">
+      <div><span class="feature-icon"><svg class="icon"><use href="#i-phone"/></svg></span><p><strong>Two thumbs are all you need.</strong><span>Big buttons. No keyboard or mouse.</span></p></div>
+      <div><span class="feature-icon"><svg class="icon"><use href="#i-shield"/></svg></span><p><strong>Just you and the monsters.</strong><span>No ads, pop-ups, or interruptions.</span></p></div>
+      <div><span class="feature-icon"><svg class="icon"><use href="#i-flag"/></svg></span><p><strong>It only gets stranger.</strong><span>20 missions. One very unlikely finale.</span></p></div>
+    </section>
+
+    <section class="missions-section section-wrap" id="missions">
+      <div class="section-heading"><div><div class="eyebrow">YOUR FIELD ASSIGNMENTS</div><h2>A quiet town. For now.</h2></div><button class="text-button open-game">View all 20 missions <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div class="mission-preview-grid" id="mission-previews"></div>
+      <p class="progress-note"><svg class="icon"><use href="#i-lock"/></svg> Each cleared mission unlocks the next. Your progress stays on this device.</p>
+    </section>
+
+    <section class="how-section section-wrap" id="how-to-play">
+      <div class="how-intro"><div class="eyebrow">A SHORT FIELD GUIDE</div><h2>Keep your eyes open.<br>And your thumbs ready.</h2><p>Everyone looks normal at first. Get close or use your scanner to find out who isn’t.</p><button class="text-button" id="guide-button">Meet your controls <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div class="how-step"><span class="step-number">01</span><span class="control-illustration move-illustration">✚</span><h3>Keep moving.</h3><p>The direction pad moves your pilot. A quick dash gets you out of trouble.</p></div>
+      <div class="how-step"><span class="step-number">02</span><span class="control-illustration"><svg class="icon"><use href="#i-target"/></svg></span><h3>Find your target.</h3><p>Hold fire to shoot. Your pilot aims at the nearest monster automatically.</p></div>
+      <div class="how-step"><span class="step-number">03</span><span class="control-illustration heart-illustration"><svg class="icon"><use href="#i-heart"/></svg></span><h3>Stay in one piece.</h3><p>Pick up health and clear the town to unlock your next assignment.</p></div>
+    </section>
+    <section class="bottom-note section-wrap"><svg class="icon"><use href="#i-sun"/></svg><p>The town can wait. Take a break whenever you need one.</p><span>REAL LIFE COMES FIRST.</span></section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="brand footer-brand" href="#"><svg class="icon"><use href="#i-alien"/></svg>UNDERCOVER</a><p>A little town with a monster problem.</p><span>NO DOWNLOADS. NO ADS. JUST PLAY.</span></footer>
+
+  <dialog id="mission-dialog" class="mission-dialog">
+    <div class="dialog-top"><a class="brand small-brand" href="#"><svg class="icon"><use href="#i-alien"/></svg>FIELD ASSIGNMENTS</a><button class="icon-button" data-close="mission-dialog" aria-label="Close missions"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="mission-dialog-heading"><div><div class="eyebrow">ONE TOWN. TWENTY MISSIONS.</div><h2>Your next assignment.</h2></div><span class="saved-count" id="saved-count">0 / 20 cleared</span></div>
+    <p class="dialog-description">Clear every monster to unlock the next mission. You can replay any cleared assignment.</p>
+    <div class="all-missions" id="all-missions"></div>
+    <p class="save-status" id="save-status">Progress is saved on this device. No account needed.</p>
+  </dialog>
+
+  <dialog id="guide-dialog" class="guide-dialog">
+    <div class="dialog-top"><span class="eyebrow">PILOT’S FIELD GUIDE</span><button class="icon-button" data-close="guide-dialog" aria-label="Close field guide"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <h2>Two thumbs. You’ve got this.</h2>
+    <div class="guide-row"><span class="guide-control">✚</span><p><strong>Move</strong>Hold a direction on the left pad. Slide between arrows without lifting your thumb.</p></div>
+    <div class="guide-row"><span class="guide-control yellow"><svg class="icon"><use href="#i-target"/></svg></span><p><strong>Fire</strong>Hold the big yellow button. Your pilot aims at the nearest enemy, even in disguise.</p></div>
+    <div class="guide-row"><span class="guide-control"><svg class="icon"><use href="#i-scan"/></svg></span><p><strong>Scan · 6-second recharge</strong>Reveal and briefly stun the hidden monsters around you.</p></div>
+    <div class="guide-row"><span class="guide-control"><svg class="icon"><use href="#i-bolt"/></svg></span><p><strong>Dash · 3-second recharge</strong>Move quickly and avoid damage for a moment. Green health packs restore health.</p></div>
+    <p class="guide-tip">Pause anytime. Your completed missions are saved, but an unfinished mission restarts if you leave.</p>
+    <button class="button button-yellow" data-close="guide-dialog">Got it <svg class="icon"><use href="#i-check"/></svg></button>
+  </dialog>
+
+  <section id="game-screen" class="game-screen" aria-label="Undercover game" hidden>
+    <div class="game-shell">
+      <header class="game-header"><button class="icon-button" id="game-back" aria-label="Pause game and view options"><svg class="icon" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button><div><span class="eyebrow" id="game-mission-number">MISSION 01</span><h2 id="game-mission-name">The outskirts</h2></div><button class="icon-button" id="pause-button" aria-label="Pause game"><svg class="icon"><use href="#i-pause"/></svg></button></header>
+      <div class="game-hud"><div class="health-block"><svg class="icon"><use href="#i-heart"/></svg><div class="health-track"><div id="health-fill"></div></div><span id="health-value">100</span></div><span class="monster-count"><svg class="icon"><use href="#i-alien"/></svg><span id="monster-count">0 / 4</span></span></div>
+      <div class="arena-wrap"><canvas id="game-canvas" width="440" height="480" aria-label="Game arena. Use the direction pad to move and hold fire to shoot monsters."></canvas><div class="game-message" id="game-message" role="status"></div><div class="game-overlay" id="game-overlay" hidden><div class="overlay-symbol" id="overlay-symbol"><svg class="icon"><use href="#i-pause"/></svg></div><div class="eyebrow" id="overlay-eyebrow">TAKE YOUR TIME</div><h2 id="overlay-title" tabindex="-1">On a little break.</h2><p id="overlay-description">The monsters aren’t going anywhere.</p><section id="run-recap" class="run-recap" aria-label="Run highlights and personal records" hidden></section><div class="overlay-actions" id="overlay-actions"></div></div></div>
+      <div class="touch-controls"><div class="dpad" id="dpad" aria-label="Movement controls"><button class="direction up" data-direction="up" aria-label="Move up"><svg class="icon"><use href="#i-chevron"/></svg></button><button class="direction left" data-direction="left" aria-label="Move left"><svg class="icon"><use href="#i-chevron"/></svg></button><div class="dpad-center"></div><button class="direction right" data-direction="right" aria-label="Move right"><svg class="icon"><use href="#i-chevron"/></svg></button><button class="direction down" data-direction="down" aria-label="Move down"><svg class="icon"><use href="#i-chevron"/></svg></button></div><div class="action-controls"><div class="secondary-actions"><button class="ability-button" id="scan-button" aria-label="Scan for monsters"><svg class="icon"><use href="#i-scan"/></svg><span>SCAN</span></button><button class="ability-button" id="dash-button" aria-label="Dash to avoid damage"><svg class="icon"><use href="#i-bolt"/></svg><span>DASH</span></button></div><button class="fire-button" id="fire-button" aria-label="Hold to fire"><svg class="icon"><use href="#i-target"/></svg>FIRE</button></div></div>
+      <div class="game-footnote"><span>AIM IS AUTOMATIC. KEEP MOVING.</span><button class="sound-toggle icon-button" aria-label="Turn sound on" aria-pressed="false"><svg class="icon"><use href="#i-mute"/></svg></button></div>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
